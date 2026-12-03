@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonfiction Reading Test – Bilingual Flashcards</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--blue:#2457a7;--pale:#eef4ff;--line:#dbe3ef;--paper:#fff;--gold:#f3bd52}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:var(--ink);font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:900px;margin:0 auto;padding:26px 18px 40px}
+header{text-align:center;margin-bottom:22px}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:1rem}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px;color:var(--muted);font-size:.95rem}
+.progress{height:8px;background:#e1e8f2;border-radius:99px;overflow:hidden;margin-bottom:20px}
+#bar{height:100%;width:4%;background:var(--blue);transition:width .2s}
+.card-wrap{perspective:1200px}
+.card{min-height:360px;position:relative;cursor:pointer;outline:none}
+.card-inner{position:relative;min-height:360px;transform-style:preserve-3d;transition:transform .5s}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;min-height:360px;backface-visibility:hidden;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 12px 30px #1d35571a;padding:clamp(24px,5vw,48px);display:flex;flex-direction:column;justify-content:center}
+.back{transform:rotateY(180deg);background:#fbfdff}
+.kicker{text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:700;font-size:.78rem;margin-bottom:18px}
+.question{font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.35;font-weight:700}
+.chinese-question{font-size:1.15rem;color:#52627a;margin-top:14px;line-height:1.5}
+.answer-en{font-size:1.15rem;line-height:1.65;margin:0 0 18px}
+.answer-zh{font-size:1.12rem;line-height:1.8;color:#34445d;border-left:4px solid var(--gold);padding:10px 0 10px 16px;margin:0}
+.hint{color:var(--muted);font-size:.9rem;margin-top:22px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}
+button{border:0;border-radius:12px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e7edf6;color:#24334d}
+button:focus-visible,.card:focus-visible{outline:3px solid #f0b943;outline-offset:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+kbd{background:#e9eef6;border-radius:5px;padding:2px 6px}
+@media(max-width:600px){main{padding:18px 12px 30px}.face,.card,.card-inner{min-height:390px}.topline{font-size:.85rem}}
+@media print{body{background:white}.controls,.tools,.progress,.note{display:none}.face{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Nonfiction Reading Test</h1>
+<div class="subtitle">Bilingual English + 简体中文 Flashcards</div>
+</header>
+<div class="topline"><span id="counter">Card 1 of 25</span><span id="section">Vocabulary &amp; Context Clues</span></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="card-wrap">
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard. Click or press Enter to flip.">
+    <div class="card-inner">
+      <section class="face front">
+        <div class="kicker">Question · 问题</div>
+        <div class="question" id="front"></div>
+        <div class="chinese-question" id="frontZh"></div>
+        <div class="hint">Tap or click to reveal the answer · 点击卡片查看答案</div>
+      </section>
+      <section class="face back">
+        <div class="kicker">Answer · 答案</div>
+        <p class="answer-en" id="backEn"></p>
+        <p class="answer-zh" id="backZh"></p>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="controls">
+<button class="secondary" id="prev">← Previous</button>
+<button id="flip">Reveal answer</button>
+<button class="secondary" id="next">Next →</button>
+</div>
+<div class="tools">
+<button class="secondary" id="shuffle">Shuffle cards</button>
+<button class="secondary" id="restart">Restart in order</button>
+</div>
+<p class="note">Use the English terms for the test. Use the Chinese explanations to check your understanding.<br>
+考试时注意英文关键词；可以用中文解释帮助自己理解。</p>
+</main>
+<script>
+const cards = [
+{section:"Vocabulary & Context Clues",q:"What is a context clue?",qz:"什么是上下文线索？",a:"A nearby word or phrase that helps you work out an unfamiliar word's meaning.",az:"上下文线索是附近的词语或短语，可以帮助你推断一个不熟悉单词的意思。"},
+{section:"Vocabulary & Context Clues",q:"What are the four common types of context clues?",qz:"常见的四种上下文线索是什么？",a:"Definition, synonym, antonym and example clues.",az:"定义线索、同义词线索、反义词线索和举例线索。"},
+{section:"Vocabulary & Context Clues",q:"How do you recognize a definition clue?",qz:"如何识别定义线索？",a:"The sentence directly explains the unfamiliar word, often after a comma or dash.",az:"句子会直接解释生词的意思，解释通常出现在逗号或破折号之后。"},
+{section:"Understanding the Writer",q:"What is the target audience?",qz:"什么是目标读者？",a:"The specific group of people the writer intends to reach or communicate with.",az:"目标读者是作者希望阅读这篇文章或与之交流的特定人群。"},
+{section:"Understanding the Writer",q:"How do you identify the target audience?",qz:"如何判断目标读者？",a:"Look at vocabulary, examples, tone, background knowledge and direct questions to readers.",az:"观察词汇、例子、语气、文章假设读者具备的背景知识，以及作者是否直接向读者提问。"},
+{section:"Understanding the Writer",q:"What is writer's bias?",qz:"什么是作者偏见或倾向？",a:"A preference or personal viewpoint that influences how the writer presents a subject.",az:"作者的个人观点或倾向会影响作者介绍某个主题的方式。"},
+{section:"Understanding the Writer",q:"How can you recognize bias?",qz:"如何识别作者偏见？",a:"Look for opinions, emotional language, one-sided arguments and words like “in my opinion.”",az:"留意个人观点、带有感情色彩的语言、片面的论点，以及“在我看来”等表达。"},
+{section:"Understanding the Writer",q:"Does one opinion automatically make an entire text biased?",qz:"文章中出现一个观点，就代表整篇文章都有偏见吗？",a:"Not necessarily. A mostly factual text can still contain a favourable or unfavourable bias.",az:"不一定。一篇以事实为主的文章，也可能带有正面或负面的倾向。"},
+{section:"Author's Purpose",q:"What is the author's purpose?",qz:"什么是作者意图？",a:"The main reason the writer created the text: to inform, persuade or entertain.",az:"作者写这篇文章的主要目的：提供信息、说服读者或娱乐读者。"},
+{section:"Author's Purpose",q:"What does it mean to inform?",qz:"提供信息（inform）是什么意思？",a:"To give readers facts, explanations, background information or knowledge.",az:"向读者提供事实、解释、背景资料或知识。"},
+{section:"Author's Purpose",q:"What does it mean to persuade?",qz:"说服（persuade）是什么意思？",a:"To influence readers' opinions, beliefs or actions using arguments and evidence.",az:"通过论点和证据影响读者的观点、信念或行为。"},
+{section:"Methods of Presentation",q:"What is a method of presentation?",qz:"什么是信息呈现方式？",a:"The way information is organized and delivered to help readers understand it.",az:"作者组织和传递信息、帮助读者理解内容的方法。"},
+{section:"Methods of Presentation",q:"Name five methods of presenting information.",qz:"说出五种信息呈现方式。",a:"Description, sequence, chronological order, cause and effect, and definition.",az:"描述、顺序排列、时间顺序、因果关系和定义。"},
+{section:"Methods of Presentation",q:"What is chronological order?",qz:"什么是时间顺序？",a:"Information arranged by time, from earliest event to latest event.",az:"按照时间先后排列信息，从最早发生的事件到最近发生的事件。"},
+{section:"Methods of Presentation",q:"What is cause and effect?",qz:"什么是因果关系？",a:"Cause = why something happens. Effect = what happens as a result.",az:"原因（Cause）＝某件事为什么发生；结果（Effect）＝由此产生了什么。"},
+{section:"Methods of Presentation",q:"How do you explain whether a method of presentation is helpful?",qz:"如何解释一种信息呈现方式是否有效？",a:"Say yes or no, name the method, give a text example and explain how it helps the purpose.",az:"先回答是或不是，再指出呈现方式，引用文章例子，并解释它如何帮助作者实现写作目的。"},
+{section:"Paraphrasing & Summarizing",q:"What does paraphrasing mean?",qz:"什么是改写（paraphrasing）？",a:"Restating information in your own words while keeping the original meaning and key ideas.",az:"用自己的语言重新表达信息，同时保留原文的意思和重要观点。"},
+{section:"Paraphrasing & Summarizing",q:"What is the difference between paraphrasing and summarizing?",qz:"改写和总结有什么区别？",a:"Paraphrasing restates a section. Summarizing condenses the main ideas of a larger text.",az:"改写是用自己的话重新表达某一部分内容；总结是提炼较长文章中的主要观点。"},
+{section:"Paraphrasing & Summarizing",q:"What makes a good summary?",qz:"怎样写出好的总结？",a:"Main ideas only, accurate information, concise wording and no unnecessary details.",az:"只包含主要观点；信息准确；表达简洁；不包含不必要的细节。"},
+{section:"Multiple-Choice Strategies",q:"What should you do with a NOT mentioned question?",qz:"遇到“文中没有提到（NOT mentioned）”的题目怎么办？",a:"Find which options ARE supported by the text. The remaining option is your answer.",az:"先找出文章明确支持的选项。剩下那个没有得到文章支持的选项，就是答案。"},
+{section:"Multiple-Choice Strategies",q:"How do you answer a question asking which event happened FIRST?",qz:"如何回答“哪件事最先发生（FIRST）”？",a:"Find the events in the text and arrange them in chronological order.",az:"找出文章中提到的事件，并按照时间顺序排列，确定哪件事最先发生。"},
+{section:"Multiple-Choice Strategies",q:"What is an overgeneralization or overclaim?",qz:"什么是过度概括或夸大结论？",a:"A statement that makes a stronger claim than the evidence actually supports.",az:"某个说法超出了证据实际能够支持的范围，作出了过于绝对或夸大的判断。"},
+{section:"Multiple-Choice Strategies",q:"What is the biggest trap in multiple-choice questions?",qz:"选择题中最大的陷阱是什么？",a:"An answer can sound reasonable but still be unsupported, exaggerated or contradicted by the text.",az:"一个选项听起来可能很合理，但仍可能缺乏文章证据、夸大事实，或与文章内容相矛盾。"},
+{section:"Researcher's Journal",q:"What should a researcher journal entry include?",qz:"研究人员的日记应该包含什么？",a:"Observations, tools or methods, personal feelings, and a connection to the information text.",az:"观察记录、使用的工具或方法、个人感受，以及与信息类文章内容的联系。"},
+{section:"Researcher's Journal",q:"How do you connect a journal entry to the source text?",qz:"如何将日记内容与原文联系起来？",a:"Refer to a specific finding or idea from the text and explain how your observations relate to it.",az:"引用文章中的具体发现或观点，并解释自己的观察如何与这些内容相关。"}
+];
+let order=cards.map((_,i)=>i), index=0, flipped=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const c=cards[order[index]];
+ $("front").textContent=c.q; $("frontZh").textContent=c.qz;
+ $("backEn").textContent=c.a; $("backZh").textContent=c.az;
+ $("counter").textContent=`Card ${index+1} of ${cards.length}`;
+ $("section").textContent=c.section;
+ $("bar").style.width=`${((index+1)/cards.length)*100}%`;
+ $("prev").disabled=index===0; $("next").disabled=index===cards.length-1;
+ flip(false);
+}
+function flip(force){flipped=typeof force==="boolean"?force:!flipped;$("card").classList.toggle("flipped",flipped);$("flip").textContent=flipped?"Show question":"Reveal answer";}
+function move(step){index=Math.max(0,Math.min(cards.length-1,index+step));render();}
+$("card").addEventListener("click",()=>flip());
+$("card").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("flip").addEventListener("click",()=>flip());
+$("prev").addEventListener("click",()=>move(-1));
+$("next").addEventListener("click",()=>move(1));
+$("shuffle").addEventListener("click",()=>{for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;render();});
+$("restart").addEventListener("click",()=>{order=cards.map((_,i)=>i);index=0;render();});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip();}});
+render();
+</script>
+</body>
+</html>
